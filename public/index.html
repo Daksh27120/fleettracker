@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transit Fleet Dispatch</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="brand-mark">T</div><div><strong>TransitOps</strong><small>Fleet Dispatch Center</small></div></div>
+    <div class="live-pill"><span></span> LIVE MONITORING</div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="section-heading"><div><h1>Fleet overview</h1><p>Monitor your vehicles in real time</p></div><span class="count" id="vehicleCount">0</span></div>
+      <div class="stats">
+        <div class="stat"><span>ONLINE</span><strong id="onlineCount">0</strong></div>
+        <div class="stat"><span>OFFLINE</span><strong id="offlineCount">0</strong></div>
+      </div>
+      <div class="list-heading">VEHICLES <span>STATUS / SPEED</span></div>
+      <div id="vehicleList" class="vehicle-list"></div>
+      <div class="notice"><strong>Demo mode</strong><p>Vehicle positions are simulated by the server. Connect the Android driver app to send real GPS points.</p></div>
+    </aside>
+    <section class="map-panel">
+      <div class="map-toolbar"><div><h2>Live vehicle map</h2><p>Jaipur, Rajasthan · OpenStreetMap</p></div><span id="connection" class="connection">Connecting…</span></div>
+      <div id="map"></div>
+      <div class="map-legend"><span><i class="dot green"></i> Online</span><span><i class="dot red"></i> Offline</span><span>Updates every 3 seconds</span></div>
+    </section>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

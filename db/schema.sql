@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS vehicles (
+  id TEXT PRIMARY KEY,
+  driver TEXT NOT NULL DEFAULT 'New driver',
+  status TEXT NOT NULL DEFAULT 'online' CHECK (status IN ('online', 'offline')),
+  lat DOUBLE PRECISION,
+  lng DOUBLE PRECISION,
+  speed DOUBLE PRECISION NOT NULL DEFAULT 0,
+  is_simulated BOOLEAN NOT NULL DEFAULT FALSE,
+  updated_at TIMESTAMPTZ
+);
+
+CREATE TABLE IF NOT EXISTS locations (
+  id BIGSERIAL PRIMARY KEY,
+  client_id TEXT NOT NULL UNIQUE,
+  vehicle_id TEXT NOT NULL REFERENCES vehicles(id) ON DELETE CASCADE,
+  lat DOUBLE PRECISION NOT NULL,
+  lng DOUBLE PRECISION NOT NULL,
+  speed DOUBLE PRECISION NOT NULL DEFAULT 0,
+  accuracy DOUBLE PRECISION,
+  recorded_at TIMESTAMPTZ NOT NULL,
+  received_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_locations_vehicle_recorded
+  ON locations (vehicle_id, recorded_at ASC, id ASC);
