@@ -9,10 +9,6 @@ const pool = new Pool({
   ssl: process.env.PGSSLMODE === "require" ? { rejectUnauthorized: false } : undefined
 });
 
-const INITIAL_VEHICLES = [
-  { id: "BUS-101", driver: "Driver 1", status: "online", lat: 26.76921997137583, lng: 75.83970775810714, speed: 0, isSimulated: false }
-];
-
 function mapVehicleRow(row) {
   return {
     id: row.id,
@@ -38,8 +34,12 @@ function mapLocationRow(row) {
   };
 }
 
+const INITIAL_VEHICLES = [
+  { id: "BUS-101", driver: "Driver 1", status: "online", lat: 26.769201853397057, lng: 75.83967731890976, speed: 0, isSimulated: false }
+];
+
 /**
- * Applies the PostgreSQL schema and seeds initial demo vehicles if the table is empty.
+ * Applies the PostgreSQL schema and seeds the default single fleet vehicle if empty.
  */
 async function initDb() {
   const schemaSql = fs.readFileSync(path.join(__dirname, "db", "schema.sql"), "utf8");
@@ -118,13 +118,14 @@ async function ingestLocationBatch(validPoints) {
       const updatedVehicle = await client.query(
         `UPDATE vehicles
          SET status = 'online',
+             driver = COALESCE($6, driver),
              lat = CASE WHEN updated_at IS NULL OR $4 >= updated_at THEN $1 ELSE lat END,
              lng = CASE WHEN updated_at IS NULL OR $4 >= updated_at THEN $2 ELSE lng END,
              speed = CASE WHEN updated_at IS NULL OR $4 >= updated_at THEN $3 ELSE speed END,
              updated_at = CASE WHEN updated_at IS NULL OR $4 >= updated_at THEN $4 ELSE updated_at END
          WHERE id = $5
          RETURNING *`,
-        [p.lat, p.lng, p.speed, p.recordedAt, p.vehicleId]
+        [p.lat, p.lng, p.speed, p.recordedAt, p.vehicleId, p.driver]
       );
 
       events.push({

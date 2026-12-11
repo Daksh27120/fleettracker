@@ -43,7 +43,7 @@ curl -X POST http://localhost:3000/api/locations/batch \
 
 ## Important project limitations
 This is a demonstration starter, not the complete synopsis implementation:
-- Vehicle state and location history are persisted in PostgreSQL (`db/schema.sql`), seeded with a single vehicle (`BUS-101`) at a constant location (`26.76921997137583, 75.83970775810714`) unless new GPS batches are posted or `SIMULATE_MOVEMENT=true` is enabled for simulated vehicles.
+- Vehicle state and location history are persisted in PostgreSQL (`db/schema.sql`), seeded with a single vehicle (`BUS-101`) at `26.769201853397057, 75.83967731890976` and updated when GPS coordinates are received via `POST /api/locations/batch` or `POST /api/locations`.
 - The Android driver app, Room offline queue, WorkManager synchronization, authentication, and production deployment are not included yet.
 - OpenStreetMap tiles require internet unless you add an offline tile solution.
 - Do not claim the offline-first Android feature is complete until it is implemented and tested.

@@ -21,12 +21,12 @@
       </div>
       <div class="list-heading">VEHICLES <span>STATUS / SPEED</span></div>
       <div id="vehicleList" class="vehicle-list"></div>
-      <div class="notice"><strong>Demo mode</strong><p>Vehicle positions are simulated by the server. Connect the Android driver app to send real GPS points.</p></div>
+      <div class="notice"><strong>Android live GPS</strong><p>Waiting for live coordinates sent from the Android driver app to <code>/api/locations/batch</code>.</p></div>
     </aside>
     <section class="map-panel">
       <div class="map-toolbar"><div><h2>Live vehicle map</h2><p>Jaipur, Rajasthan · OpenStreetMap</p></div><span id="connection" class="connection">Connecting…</span></div>
       <div id="map"></div>
-      <div class="map-legend"><span><i class="dot green"></i> Online</span><span><i class="dot red"></i> Offline</span><span>Updates every 3 seconds</span></div>
+      <div class="map-legend"><span><i class="dot green"></i> Online</span><span><i class="dot red"></i> Offline</span><span>Live GPS updates</span></div>
     </section>
   </main>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
